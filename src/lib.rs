@@ -19,6 +19,22 @@
 use sangdb::Store;
 use std::io::{self, Read, Write};
 
+/// Upper bound on any single untrusted length field (`name_len`, `ndims`, `data_len`)
+/// read from a `.seed` file before allocating a buffer of that size. Real tensors and
+/// names never come close to this; it exists to reject a malformed or malicious file
+/// claiming an absurd length before we hand it to the allocator.
+const MAX_REASONABLE_ALLOC: usize = 64 * 1024 * 1024 * 1024; // 64 GiB
+
+fn check_alloc_len(len: usize, what: &str) -> io::Result<()> {
+    if len > MAX_REASONABLE_ALLOC {
+        return Err(io::Error::new(
+            io::ErrorKind::InvalidData,
+            format!("{what} length {len} exceeds sane maximum ({MAX_REASONABLE_ALLOC} bytes)"),
+        ));
+    }
+    Ok(())
+}
+
 const SEED_MAGIC: &[u8; 8] = b"BEDROCK\0";
 const SEED_VERSION: u32 = 1;
 
@@ -127,7 +143,10 @@ impl Seed {
         r.read_exact(&mut buf4)?;
         let version = u32::from_le_bytes(buf4);
         if version != SEED_VERSION {
-            return Err(io::Error::new(io::ErrorKind::InvalidData, format!("unsupported seed version {version}")));
+            return Err(io::Error::new(
+                io::ErrorKind::InvalidData,
+                format!("unsupported seed version {version}"),
+            ));
         }
         r.read_exact(&mut buf4)?;
         let n_tensors = u32::from_le_bytes(buf4);
@@ -136,7 +155,11 @@ impl Seed {
         r.read_exact(&mut buf4)?;
         let order = u32::from_le_bytes(buf4);
 
-        let mut seed = Seed { tensors: Store::new(), vocab_size, order };
+        let mut seed = Seed {
+            tensors: Store::new(),
+            vocab_size,
+            order,
+        };
         for _ in 0..n_tensors {
             let tensor = read_tensor(r)?;
             seed.tensors.put(tensor.name.clone(), tensor);
@@ -181,12 +204,17 @@ fn read_tensor(r: &mut impl Read) -> io::Result<Tensor> {
     let mut buf4 = [0u8; 4];
     r.read_exact(&mut buf4)?;
     let name_len = u32::from_le_bytes(buf4) as usize;
+    check_alloc_len(name_len, "tensor name")?;
     let mut name_buf = vec![0u8; name_len];
     r.read_exact(&mut name_buf)?;
     let name = String::from_utf8_lossy(&name_buf).into_owned();
 
     r.read_exact(&mut buf4)?;
     let ndims = u32::from_le_bytes(buf4) as usize;
+    check_alloc_len(
+        ndims.saturating_mul(std::mem::size_of::<u64>()),
+        "tensor shape",
+    )?;
     let mut shape = Vec::with_capacity(ndims);
     for _ in 0..ndims {
         let mut buf8 = [0u8; 8];
@@ -196,15 +224,22 @@ fn read_tensor(r: &mut impl Read) -> io::Result<Tensor> {
 
     let mut dtype_buf = [0u8; 1];
     r.read_exact(&mut dtype_buf)?;
-    let dtype = DType::from_u8(dtype_buf[0]).ok_or_else(|| io::Error::new(io::ErrorKind::InvalidData, "bad dtype"))?;
+    let dtype = DType::from_u8(dtype_buf[0])
+        .ok_or_else(|| io::Error::new(io::ErrorKind::InvalidData, "bad dtype"))?;
 
     let mut buf8 = [0u8; 8];
     r.read_exact(&mut buf8)?;
     let data_len = u64::from_le_bytes(buf8) as usize;
+    check_alloc_len(data_len, "tensor data")?;
     let mut data = vec![0u8; data_len];
     r.read_exact(&mut data)?;
 
-    Ok(Tensor { name, shape, dtype, data })
+    Ok(Tensor {
+        name,
+        shape,
+        dtype,
+        data,
+    })
 }
 
 #[cfg(test)]
@@ -241,6 +276,28 @@ mod tests {
         assert_eq!(emb.dtype, DType::F32);
         let lm_head = loaded.get("lm_head.weight").unwrap();
         assert_eq!(lm_head.dtype, DType::BF16);
+    }
+
+    #[test]
+    fn rejects_absurd_tensor_data_len_without_allocating() {
+        // header (magic + version + n_tensors=1 + vocab_size + order), then a tensor
+        // with a 0-length name, 0 dims, a valid dtype, and a claimed data_len far
+        // beyond MAX_REASONABLE_ALLOC. Must error before attempting to allocate it.
+        let mut buf = Vec::new();
+        buf.extend_from_slice(SEED_MAGIC);
+        buf.extend_from_slice(&SEED_VERSION.to_le_bytes());
+        buf.extend_from_slice(&1u32.to_le_bytes()); // n_tensors
+        buf.extend_from_slice(&0u32.to_le_bytes()); // vocab_size
+        buf.extend_from_slice(&0u32.to_le_bytes()); // order
+        buf.extend_from_slice(&0u32.to_le_bytes()); // name_len
+        buf.extend_from_slice(&0u32.to_le_bytes()); // ndims
+        buf.push(DType::F32 as u8);
+        buf.extend_from_slice(&u64::MAX.to_le_bytes()); // data_len: absurd
+
+        match Seed::read(&mut &buf[..]) {
+            Err(e) => assert_eq!(e.kind(), io::ErrorKind::InvalidData),
+            Ok(_) => panic!("expected an error for an absurd data_len"),
+        }
     }
 
     #[test]
