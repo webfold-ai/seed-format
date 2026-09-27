@@ -17,6 +17,8 @@ bug fixes, new dtypes, format changes, and documentation.
 - `SEED_VERSION` gates the format on read; bump it if you change the wire
   layout in a way older readers can't handle, rather than silently reinterpreting
   bytes.
+- Never include real model weights, checkpoints, or other large binary
+  artifacts in commits.
 
 ## Development setup
 
