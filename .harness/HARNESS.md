@@ -1,4 +1,4 @@
-# Harness — Extract seed.rs from bedrock into a standalone seed-format crate
+# Harness — Add CONTRIBUTING/SECURITY/deny.toml/dependabot/CI/scorecard/supply-chain governance baseline to seed-format
 
 repo: /home/ctown/projects/seed-format · phase: Planning
 

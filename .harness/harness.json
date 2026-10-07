@@ -1,5 +1,5 @@
 {
-  "task": "Extract seed.rs from bedrock into a standalone seed-format crate",
+  "task": "Add CONTRIBUTING/SECURITY/deny.toml/dependabot/CI/scorecard/supply-chain governance baseline to seed-format",
   "repo_root": "/home/ctown/projects/seed-format",
   "created_by": "syndesi harness",
   "phase": "Planning",
@@ -186,8 +186,8 @@
       "blocking": true
     }
   ],
-  "created_unix": 1789981219,
-  "task_hash": "287e07f35e840586",
+  "created_unix": 1790512988,
+  "task_hash": "b4d24127930e7122",
   "sources": [
     {
       "path": "/home/ctown/.config/opencode/AGENTS.md",
