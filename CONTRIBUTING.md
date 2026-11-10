@@ -43,4 +43,4 @@ Do not report vulnerabilities in public issues or pull requests. Follow
 ## License
 
 By contributing, you agree that your contribution is offered under the
-repository's dual MIT/Apache-2.0 license.
+repository's Apache-2.0 license.
