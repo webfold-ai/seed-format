@@ -1,11 +1,11 @@
 # seed-format
 
-seed-format extracted from fold monorepo. Ptyktos primitives underneath.
+seed-format extracted from fold monorepo. Webfold AI primitives underneath.
 
 ## What it is
 
-seed-format is part of the Ptyktos substrate — a Rust-native stack extracted from
-the Ptyktos fold monorepo and now published as a stand-alone crate.
+seed-format is part of the Webfold AI substrate — a Rust-native stack extracted from
+the fold monorepo and now published as a stand-alone crate.
 
 ## Build
 
@@ -29,7 +29,7 @@ Pin via Cargo:
 seed-format = { path = "../seed-format" }
 ```
 
-Ptyktos substrate: crates.io: `seed-format`
+Webfold AI substrate: crates.io: `seed-format`
 
 ## Where the rest of the stack lives
 
@@ -38,14 +38,14 @@ This repository is one part of the Webfold stack. The parts you need are **not**
 | what | where |
 |---|---|
 | **the evals** — one binary, 101 benchmarks, closed-form scoring, zero model calls in the judging path | [`webfold-ai/agent-evals`](https://github.com/webfold-ai/agent-evals) |
-| **the gates** — the caretakers that refuse work (policy, provenance, scope) | [`Ptyktos/caretaker`](https://github.com/Ptyktos/caretaker) |
-| **the store** — the substrate; new storage code belongs here | [`Ptyktos/sangdb`](https://github.com/Ptyktos/sangdb), [`webfold-ai/iotadb`](https://github.com/webfold-ai/iotadb) |
+| **the gates** — the caretakers that refuse work (policy, provenance, scope) | [`webfold-ai/caretaker`](https://github.com/webfold-ai/caretaker) |
+| **the store** — the substrate; new storage code belongs here | [`webfold-ai/iotadb`](https://github.com/webfold-ai/iotadb) |
 | **the training** — the distributed fleet and the Gram/RidgeFold shards | [`webfold-ai/webtrainer`](https://github.com/webfold-ai/webtrainer) |
-| **the models** — the model crates and the checkpoint format | [`webfold-ai/modelfold`](https://github.com/webfold-ai/modelfold), [`Ptyktos/seed-format`](https://github.com/Ptyktos/seed-format) |
+| **the models** — the model crates and the checkpoint format | [`webfold-ai/modelfold`](https://github.com/webfold-ai/modelfold), [`webfold-ai/seed-format`](https://github.com/webfold-ai/seed-format) |
 | **the serving** — the engine, the gateway and the admission guard | [`webfold-ai/peregrine-ng`](https://github.com/webfold-ai/peregrine-ng), [`webfold-ai/ai-gateway`](https://github.com/webfold-ai/ai-gateway), [`webfold-ai/guardfold`](https://github.com/webfold-ai/guardfold) |
-| **the statistics** — the monoid, the Gram, the significance tests | [`Ptyktos/statfold`](https://github.com/Ptyktos/statfold) |
-| **the product** — the engine, the API and the console | [`webfold-ai/webfold`](https://github.com/webfold-ai/webfold), [`webfold-ai/webfold-saas-api`](https://github.com/webfold-ai/webfold-saas-api), [`Ptyktos/ptyktos-webgui`](https://github.com/Ptyktos/ptyktos-webgui) |
-| **the agent** — the coding agent the harness adapters are written for | [`Ptyktos/ptyktos-coding-agent`](https://github.com/Ptyktos/ptyktos-coding-agent) |
+| **the statistics** — the monoid, the Gram, the significance tests | [`webfold-ai/statfold`](https://github.com/webfold-ai/statfold) |
+| **the product** — the engine | [`webfold-ai/webfold`](https://github.com/webfold-ai/webfold) |
+| **the agent** — the coding agent the harness adapters are written for | [`webfold-ai/webfold-coding-agent`](https://github.com/webfold-ai/webfold-coding-agent) |
 
 **The evals are the gate.** A change is measured by `agent-evals` (or by the benchmark
 harness in this repository), never by a private script:
@@ -62,7 +62,7 @@ directory next to the code.
 
 ## License
 
-SPDX: `Apache-2.0`. Ptyktos substrate (fold-extracted).
+SPDX: `Apache-2.0`. Webfold AI substrate (fold-extracted).
 
 <!-- webfold-release:start -->
 ## What this is
@@ -85,7 +85,7 @@ B/U faces it is defined against.
 
 ## Upstream and attribution
 
-Extracted from **hashtrinity** (Ptyktos, Apache-2.0) — the upstream authors are
+Extracted from **hashtrinity** (Apache-2.0) — the upstream authors are
 credited in `LICENSE`/`NOTICE`.
 
 ## Authors and attribution
