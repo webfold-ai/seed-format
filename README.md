@@ -62,3 +62,45 @@ directory next to the code.
 ## License
 
 SPDX: `Apache-2.0`. Ptyktos substrate (fold-extracted).
+
+<!-- webfold-release:start -->
+## What this is
+
+**seed-format** is the `.seed` model checkpoint format — *storage = execution*. A
+checkpoint is sealed once from an HF checkpoint, a `.cfg`/`.sidx` pair or the
+fold's own accumulator, and then loaded directly: no safetensors parse, no hub
+round-trip, no Python.
+
+## Quick start
+
+```sh
+cargo build --release
+```
+
+## Status
+
+Merged on `main`: the format, the seal and load paths, and the NB/Set, B/Map and
+B/U faces it is defined against.
+
+## Upstream and attribution
+
+Extracted from **hashtrinity** (Ptyktos, Apache-2.0) — the upstream authors are
+credited in `LICENSE`/`NOTICE`.
+
+## Authors and attribution
+
+- **Lucas 'Paperboy' Rose-Winters** — creator of the fold/machine-proof framework this
+  repository's algebra and kernels are derived from; his work inspired and underpins it.
+- **Clay Townsend** and **Liam Lloyd** — core of the pre-print and of the benchmark narrative.
+- **Webfold AI** (Launceston, Tasmania, Australia) — platform integration, production
+  services, release engineering, and the business framing.
+
+## License
+
+See `LICENSE` in this repository. Third-party datasets, models and upstreams keep their own
+terms; the licence and the attribution for each are named above and in `NOTICE`.
+
+## Part of
+
+**Webfold AI** — an Australian AI lab based in Tasmania, Australia. <https://webfold.ai>
+<!-- webfold-release:end -->
