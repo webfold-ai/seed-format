@@ -7,6 +7,8 @@ description = "The .seed model checkpoint format -- storage = execution. Replace
 publish = false
 
 [dependencies]
-sangdb = { git = "https://github.com/Ptyktos/sangdb" }
+# `Store` is wirefold::Table (iotaDB re-exports it as `iotadb::Store`). The previous git dependency on the
+# renamed engine repo no longer resolves, so depend directly on the small crate that provides the type.
+wirefold = { git = "https://github.com/webfold-ai/wirefold", rev = "19f59c44bfe81fa80b6a976813dd0bf54c280bbb", default-features = false, features = ["codec"] }
 
 [workspace]
