@@ -16,7 +16,7 @@
 //! - **B/U** = the fold (the seed IS the fold's result — the accumulator's final state)
 //! - **self** = the inference (the seed loaded + the fold over input — storage = execution)
 
-use sangdb::Store;
+use wirefold::Table as Store;
 use std::io::{self, Read, Write};
 
 /// Upper bound on any single untrusted length field (`name_len`, `ndims`, `data_len`)
