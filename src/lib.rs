@@ -1,8 +1,8 @@
 //! Seed — the model checkpoint format (storage = execution).
 //!
-//! Replaces `.safetensors` + `hf-hub` downloads. A `.seed` is sealed once via `sang model seal`
-//! (from an HF checkpoint, a `.cfg`/`.sidx` pair, or the B/U accumulator fold), then loaded
-//! directly — no safetensors parse, no hub round-trip, no Python.
+//! Replaces `.safetensors` + `hf-hub` downloads. A `.seed` is sealed once (from an HF
+//! checkpoint, a `.cfg`/`.sidx` pair, or the B/U accumulator fold), then loaded directly — no
+//! safetensors parse, no hub round-trip, no Python.
 //!
 //! ## The format
 //! A `.seed` is a flat binary: `[header][tensor_table][tokenizer]`
@@ -10,7 +10,7 @@
 //! - `tensor_table`: each tensor is `[name_len][name][ndims][shape...][dtype][data_len][data]`
 //! - `tokenizer`: the n-gram counter from `model::Tokenizer`, serialized
 //!
-//! ## The HashTrinity face
+//! ## The faces it is defined against
 //! - **NB/Set** = the tensor name set (which layers exist — presence)
 //! - **B/Map** = the tensor map (name → bytes — the weight data, replace)
 //! - **B/U** = the fold (the seed IS the fold's result — the accumulator's final state)
@@ -35,6 +35,9 @@ fn check_alloc_len(len: usize, what: &str) -> io::Result<()> {
     Ok(())
 }
 
+// The eight bytes the format was born with. They are part of every sealed checkpoint in
+// existence, so they are NOT renamed: changing them would invalidate all of them. A new magic
+// belongs to a version 2 of the format, not to a doc edit.
 const SEED_MAGIC: &[u8; 8] = b"BEDROCK\0";
 const SEED_VERSION: u32 = 1;
 
