@@ -4,6 +4,7 @@
 
 ## Report a vulnerability
 
+Contact: `security@webfold.ai`, or use GitHub private vulnerability reporting as described below.
 Use GitHub's private vulnerability reporting: the **Security** tab of
 https://github.com/webfold-ai/seed-format, then **Report a vulnerability**. Do not
 open a public issue for an unpatched vulnerability. Include the affected
