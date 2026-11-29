@@ -1,14 +1,13 @@
 # Security policy
 
+> Preview build: no support or response-time guarantee; reports are handled on a best-effort basis.
+
 ## Report a vulnerability
 
-Email **security@ptyktos.com** to report a suspected vulnerability. Do not
+Use GitHub's private vulnerability reporting: the **Security** tab of
+https://github.com/webfold-ai/seed-format, then **Report a vulnerability**. Do not
 open a public issue for an unpatched vulnerability. Include the affected
 version or commit, impact, and steps to reproduce.
-
-Once GitHub private vulnerability reporting is enabled in repository
-settings, reports can also be submitted through
-[GitHub Security Advisories](https://github.com/Ptyktos/seed-format/security/advisories/new).
 
 ## Supported versions
 

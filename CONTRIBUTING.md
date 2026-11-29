@@ -1,5 +1,7 @@
 # Contributing
 
+> Preview build: research code, no stability, compatibility or support guarantee. Record the source and licence of any code you did not write in `ATTRIBUTION.md`.
+
 Thanks for considering a contribution. Issues and pull requests are welcome for
 bug fixes, new dtypes, format changes, and documentation.
 
