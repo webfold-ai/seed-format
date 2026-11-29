@@ -12,6 +12,6 @@ publish = false
 wirefold = { git = "https://github.com/webfold-ai/wirefold", rev = "28d875794d4541eb952d23984be411348dc3f1c0", default-features = false, features = ["codec", "syntax"] }
 # The moved safetensors/checkpoint modules index with apeiron Tables. Same pin modelfold carries, so
 # a consumer holds one apeiron and one wirefold.
-apeiron = { git = "https://github.com/webfold-ai/apeiron", rev = "85b404b8dc89903c5c588a2cd1d10bfa5b9e64bc" }
+apeiron = { git = "https://github.com/webfold-ai/apeiron", rev = "e35b0f86a81c6869eaaa2b8138813b3d963071e3" }
 
 [workspace]

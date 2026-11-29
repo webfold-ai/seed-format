@@ -20,7 +20,9 @@
 // corruption defence the persisted formats share, the dependency-free safetensors reader, and the
 // peregrine<->lorelake checkpoint adapter.
 pub mod checkpoint;
-pub mod integrity;
+pub mod countlm;
+// The persisted-format defence lives in apeiron (the count table needs it too); same paths here.
+pub use apeiron::format::integrity;
 pub mod safetensors;
 
 use wirefold::Table as Store;
