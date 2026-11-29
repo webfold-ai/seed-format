@@ -108,6 +108,3 @@ See [ATTRIBUTION.md](ATTRIBUTION.md) and [NOTICE](NOTICE). Extracted from an ear
 ## License, security, contributing
 
 [Apache-2.0](./LICENSE) · [`SECURITY.md`](./SECURITY.md) · [`CONTRIBUTING.md`](./CONTRIBUTING.md)
-
-
-*Not legal advice. Lifted-code and licence findings need counsel review.*
