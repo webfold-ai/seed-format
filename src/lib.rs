@@ -16,6 +16,13 @@
 //! - **B/U** = the fold (the seed IS the fold's result — the accumulator's final state)
 //! - **self** = the inference (the seed loaded + the fold over input — storage = execution)
 
+// Companion format code moved here from webfold-ai/modelfold (see its MOVES.md): the truncation/
+// corruption defence the persisted formats share, the dependency-free safetensors reader, and the
+// peregrine<->lorelake checkpoint adapter.
+pub mod checkpoint;
+pub mod integrity;
+pub mod safetensors;
+
 use wirefold::Table as Store;
 use std::io::{self, Read, Write};
 

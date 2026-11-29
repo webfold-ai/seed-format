@@ -9,6 +9,9 @@ publish = false
 [dependencies]
 # `Store` is wirefold::Table (iotaDB re-exports it as `iotadb::Store`). The previous git dependency on the
 # renamed engine repo no longer resolves, so depend directly on the small crate that provides the type.
-wirefold = { git = "https://github.com/webfold-ai/wirefold", rev = "19f59c44bfe81fa80b6a976813dd0bf54c280bbb", default-features = false, features = ["codec"] }
+wirefold = { git = "https://github.com/webfold-ai/wirefold", rev = "28d875794d4541eb952d23984be411348dc3f1c0", default-features = false, features = ["codec", "syntax"] }
+# The moved safetensors/checkpoint modules index with apeiron Tables. Same pin modelfold carries, so
+# a consumer holds one apeiron and one wirefold.
+apeiron = { git = "https://github.com/webfold-ai/apeiron", rev = "85b404b8dc89903c5c588a2cd1d10bfa5b9e64bc" }
 
 [workspace]
