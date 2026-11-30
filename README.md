@@ -1,5 +1,7 @@
 # `seed-format`
 
+![seed-format](assets/social-card.png)
+
 > **Preview build.** Research code, not published to crates.io (`publish = false`), no stability, compatibility or support guarantee, results not peer reviewed.
 
 > The `.seed` model checkpoint format. Storage = execution.
